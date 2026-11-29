@@ -1,8 +1,8 @@
 
 {
-  "name": "RIVALS AI",
-  "short_name": "RIVALS AI",
-  "description": "Your AI-powered RIVALS gaming companion.",
+  "name": "SIMPLY_AI",
+  "short_name": "SIMPLY_AI",
+  "description": "Your intelligent AI gaming companion.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,15 +11,14 @@
   "theme_color": "#080D18",
   "icons": [
     {
-      "src": "assets/rivals-icon-192.png",
+      "src": "assets/simply-ai-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "assets/rivals-icon-512.png",
+      "src": "assets/simply-ai-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
   ]
 }
-
