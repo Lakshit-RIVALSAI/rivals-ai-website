@@ -156,7 +156,41 @@
         <p class="accuracy-note"><strong>Prototype note:</strong> Player detection is experimental and may produce false detections. These screenshots demonstrate development progress, not guaranteed opponent recognition.</p>
       </div>
     </section>
+<section class="section section-wrap" id="screenshot-ai">
+  <div class="section-heading">
+    <p class="eyebrow">SIMPLY_AI TOOL</p>
+    <h2>Screenshot <span>Analysis.</span></h2>
+    <p class="section-intro">
+      Upload a screenshot to begin your AI analysis.
+    </p>
+  </div>
 
+  <div class="about-card">
+    <label for="screenshotUpload">Choose an image</label>
+    <input
+      type="file"
+      id="screenshotUpload"
+      accept="image/*"
+    >
+
+    <img
+      id="screenshotPreview"
+      alt="Screenshot preview"
+      hidden
+      style="max-width:100%; margin-top:20px; border-radius:12px;"
+    >
+
+    <p id="screenshotStatus">
+      Waiting for an image...
+    </p>
+
+    <button class="button primary" id="analyseScreenshot" type="button">
+      ANALYSE SCREENSHOT
+    </button>
+
+    <div id="screenshotResults"></div>
+  </div>
+</section>
     <section class="section demo-section" id="demo">
       <div class="section-wrap">
         <div class="section-heading centered">
