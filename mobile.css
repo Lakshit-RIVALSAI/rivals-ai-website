@@ -1,1 +1,250 @@
 
+/* RIVALS AI - Mobile Support */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 3px;
+}
+
+/* Mobile navigation */
+@media (max-width: 900px) {
+  .site-header {
+    height: 68px;
+    padding: 0 4%;
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    order: 3;
+    cursor: pointer;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    min-height: 42px;
+    order: 2;
+  }
+
+  #mainNav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    padding: 16px 5% 22px;
+    background: #fff;
+    border-bottom: 1px solid #dcebf5;
+    box-shadow: 0 18px 28px #10244318;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  #mainNav.open {
+    display: flex;
+  }
+
+  #mainNav a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 15px;
+  }
+
+  #mainNav a:hover {
+    background: #edf8ff;
+  }
+
+  #mainNav .nav-cta {
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  body.dark-mode #mainNav {
+    background: #0D1726;
+    border-color: #263B52;
+  }
+
+  body.dark-mode #mainNav a:hover {
+    background: #17263A;
+  }
+}
+
+/* Small phone screens */
+@media (max-width: 650px) {
+  .brand {
+    gap: 8px;
+    font-size: 18px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 21px;
+  }
+
+  .theme-toggle {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 42px;
+    padding-bottom: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 54px);
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-lead {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .button,
+  .demo-links .button,
+  .review-form .button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .orbit-one {
+    width: 280px;
+    height: 180px;
+  }
+
+  .orbit-two {
+    width: 310px;
+    height: 220px;
+  }
+
+  .ai-window {
+    width: min(330px, 88%);
+  }
+
+  .window-content {
+    padding: 18px;
+  }
+
+  .floating-chip {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .trust-strip {
+    justify-content: space-evenly;
+    gap: 8px;
+  }
+
+  .trust-strip i {
+    height: 20px;
+  }
+
+  .section-wrap {
+    width: min(92%, 560px);
+  }
+
+  .section-heading h2,
+  .review-intro h2 {
+    font-size: clamp(31px, 9vw, 42px);
+    letter-spacing: -1.3px;
+  }
+
+  .about-card,
+  .feature-card,
+  .review-form {
+    padding: 21px;
+  }
+
+  .tech-list div {
+    display: grid;
+    gap: 3px;
+  }
+
+  .tech-list span {
+    text-align: left;
+  }
+
+  .gallery-card img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .demo-screen {
+    padding: 8px;
+  }
+
+  .demo-placeholder {
+    padding: 18px;
+  }
+
+  .review-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .site-footer {
+    padding: 24px 5%;
+    gap: 12px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
