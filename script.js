@@ -84,3 +84,11 @@ if (themeToggle) {
     }
   });
 }
+// SIMPLY_AI - Progressive Web App
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("SIMPLY_AI app ready"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
