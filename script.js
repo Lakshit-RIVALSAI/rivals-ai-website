@@ -92,3 +92,24 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error("Service worker error:", error));
   });
 }
+// SIMPLY_AI Screenshot Upload
+const screenshotUpload = document.getElementById("screenshotUpload");
+const screenshotPreview = document.getElementById("screenshotPreview");
+const screenshotStatus = document.getElementById("screenshotStatus");
+
+if (screenshotUpload && screenshotPreview && screenshotStatus) {
+  screenshotUpload.addEventListener("change", () => {
+    const file = screenshotUpload.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      screenshotStatus.textContent = "Please choose an image.";
+      return;
+    }
+
+    screenshotPreview.src = URL.createObjectURL(file);
+    screenshotPreview.hidden = false;
+    screenshotStatus.textContent = "Image uploaded! Ready for analysis.";
+  });
+}
