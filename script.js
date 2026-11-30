@@ -118,8 +118,8 @@ const analyseButton = document.getElementById("analyseScreenshot");
 const resultsBox = document.getElementById("screenshotResults");
 
 if (analyseButton && resultsBox) {
-  analyseButton.addEventListener("click", () => {
-    const file = screenshotUpload?.files[0];
+  analyseButton.addEventListener("click", function () {
+    const file = document.getElementById("screenshotUpload").files[0];
 
     if (!file) {
       resultsBox.textContent = "Please upload a screenshot first.";
