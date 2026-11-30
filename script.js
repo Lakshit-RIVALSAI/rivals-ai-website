@@ -114,19 +114,22 @@ if (screenshotUpload && screenshotPreview && screenshotStatus) {
   });
 }
 // SIMPLY_AI Screenshot Analysis Button
-const analyseButton = document.getElementById("analyseScreenshot");
-const resultsBox = document.getElementById("screenshotResults");
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("analyseScreenshot");
+  const results = document.getElementById("screenshotResults");
+  const upload = document.getElementById("screenshotUpload");
 
-if (analyseButton && resultsBox) {
-  analyseButton.addEventListener("click", function () {
-    const file = document.getElementById("screenshotUpload").files[0];
+  if (!button || !results || !upload) return;
+
+  button.onclick = () => {
+    const file = upload.files[0];
 
     if (!file) {
-      resultsBox.textContent = "Please upload a screenshot first.";
+      results.textContent = "Please upload a screenshot first.";
       return;
     }
 
-    resultsBox.textContent =
+    results.textContent =
       "Screenshot received! AI analysis backend is the next step.";
-  });
-}
+  };
+});
