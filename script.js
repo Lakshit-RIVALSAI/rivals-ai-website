@@ -113,3 +113,20 @@ if (screenshotUpload && screenshotPreview && screenshotStatus) {
     screenshotStatus.textContent = "Image uploaded! Ready for analysis.";
   });
 }
+// SIMPLY_AI Screenshot Analysis Button
+const analyseButton = document.getElementById("analyseScreenshot");
+const resultsBox = document.getElementById("screenshotResults");
+
+if (analyseButton && resultsBox) {
+  analyseButton.addEventListener("click", () => {
+    const file = screenshotUpload?.files[0];
+
+    if (!file) {
+      resultsBox.textContent = "Please upload a screenshot first.";
+      return;
+    }
+
+    resultsBox.textContent =
+      "Screenshot received! AI analysis backend is the next step.";
+  });
+}
