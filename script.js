@@ -113,6 +113,7 @@ if (screenshotUpload && screenshotPreview && screenshotStatus) {
     screenshotStatus.textContent = "Image uploaded! Ready for analysis.";
   });
 }
+
 // SIMPLY_AI Screenshot Analysis Button
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("analyseScreenshot");
@@ -121,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!button || !results || !upload) return;
 
-  button.onclick = () => {
+  button.onclick = async () => {
     const file = upload.files[0];
 
     if (!file) {
@@ -129,7 +130,30 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    results.textContent =
-      "Screenshot received! AI analysis backend is the next step.";
+    results.textContent = "Analysing screenshot...";
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = await fetch(
+        "https://rivals-ai-website.onrender.com/analyse",
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Analysis failed.");
+      }
+
+      results.textContent = data.analysis;
+    } catch (error) {
+      results.textContent = "Analysis error: " + error.message;
+    }
   };
 });
+
