@@ -77,9 +77,17 @@ async def analyse_screenshot(file: UploadFile = File(...)):
                         {
                             "type": "text",
                             "text": (
-                                "Analyse this screenshot. Describe what "
-                                "you can see, identify important details, "
-                                "and give a clear, useful explanation."
+                                "Act as SIMPLY_AI, an intelligent Roblox Rivals "
+"gameplay review assistant. Analyse the uploaded "
+"screenshot and provide: "
+"1. Situation: Explain what is happening. "
+"2. Opponents: Identify visible opponents, if any. "
+"3. Positioning: Review the player's visible position. "
+"4. Loadout: Identify visible weapons and equipment. "
+"5. Gameplay feedback: Suggest practical improvements. "
+"6. Confidence: Clearly distinguish visible facts from guesses. "
+"Never invent details that cannot be seen. "
+"If the screenshot is not gameplay, explain what it shows instead."
                             )
                         },
                         {
