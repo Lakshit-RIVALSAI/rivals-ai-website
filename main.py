@@ -76,19 +76,28 @@ async def analyse_screenshot(file: UploadFile = File(...)):
                     "content": [
                         {
                             "type": "text",
-                            "text": (
-                                "Act as SIMPLY_AI, an intelligent Roblox Rivals "
-"gameplay review assistant. Analyse the uploaded "
-"screenshot and provide: "
-"1. Situation: Explain what is happening. "
-"2. Opponents: Identify visible opponents, if any. "
-"3. Positioning: Review the player's visible position. "
-"4. Loadout: Identify visible weapons and equipment. "
-"5. Gameplay feedback: Suggest practical improvements. "
-"6. Confidence: Clearly distinguish visible facts from guesses. "
-"Never invent details that cannot be seen. "
-"If the screenshot is not gameplay, explain what it shows instead."
-                            )
+                           
+"text": (
+    "Act as SIMPLY_AI, a reliable Roblox Rivals gameplay "
+    "review assistant. Analyse the screenshot using only "
+    "visible evidence. Follow these rules carefully: "
+    "1. Situation: Describe the visible game environment. "
+    "2. Opponents: Distinguish real players from training "
+    "dummies. If uncertain, say so. "
+    "3. Positioning: Describe visible player position "
+    "without assuming unseen movement. "
+    "4. Loadout: Name weapons only when clearly identifiable. "
+    "Otherwise describe their appearance. "
+    "5. Gameplay feedback: Give useful suggestions only "
+    "when supported by visible evidence. "
+    "6. Accuracy: Never claim to know aim accuracy, recoil "
+    "control, movement or performance from one still image. "
+    "7. Confidence: Label observations as High, Medium or "
+    "Low confidence and explain uncertainty. "
+    "Never invent details. If this is not gameplay, explain "
+    "what the image actually shows."
+)
+
                         },
                         {
                             "type": "image_url",
