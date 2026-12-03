@@ -108,7 +108,7 @@ async def analyse_screenshot(file: UploadFile = File(...)):
                     ]
                 }
             ],
-            max_completion_tokens=700
+            max_completion_tokens=900
         )
 
         analysis = response.choices[0].message.content
