@@ -150,7 +150,14 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(data.detail || "Analysis failed.");
       }
 
-      results.textContent = data.analysis;
+      const safeAnalysis = data.analysis
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+
+results.innerHTML = safeAnalysis
+  .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\n/g, "<br>");
     } catch (error) {
       results.textContent = "Analysis error: " + error.message;
     }
