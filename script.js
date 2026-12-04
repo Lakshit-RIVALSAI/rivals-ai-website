@@ -150,13 +150,20 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(data.detail || "Analysis failed.");
       }
 
-      const safeAnalysis = data.analysis
+    
+const safeAnalysis = data.analysis
+  .replace(/\\\r?\n/g, "\n")
+  .replace(/\\\*/g, "*")
+  .replace(/\\{2,}/g, "\\");
+
+const escapedAnalysis = safeAnalysis
   .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
   .replace(/>/g, "&gt;");
 
-results.innerHTML = safeAnalysis
+results.innerHTML = escapedAnalysis
   .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+  .replace(/^\s*\*\s+/gm, "• ")
   .replace(/\n/g, "<br>");
     } catch (error) {
       results.textContent = "Analysis error: " + error.message;
