@@ -114,6 +114,7 @@ if (screenshotUpload && screenshotPreview && screenshotStatus) {
   });
 }
 
+
 // SIMPLY_AI Screenshot Analysis Button
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("analyseScreenshot");
@@ -130,7 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    results.textContent = "Analysing screenshot...";
+    button.disabled = true;
+    results.textContent = "Analysing screenshot... Please wait.";
 
     const formData = new FormData();
     formData.append("file", file);
@@ -150,20 +152,26 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error(data.detail || "Analysis failed.");
       }
 
-    
+      const safeAnalysis = String(data.analysis || "")
+        .replace(/\\+\s*\r?\n/g, "\n")
+        .replace(/\\+\*/g, "*")
+        .replace(/\\+$/gm, "");
 
-const safeAnalysis = data.analysis
-  .replace(/\\+\s*\r?\n/g, "\n")
-  .replace(/\\+\*/g, "*")
-  .replace(/\\+$/gm, "");
+      const escapedAnalysis = safeAnalysis
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
-const escapedAnalysis = safeAnalysis
-  .replace(/&/g, "&amp;")
-  .replace(/</g, "&lt;")
-  .replace(/>/g, "&gt;");
+      results.innerHTML = escapedAnalysis
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/^\s*\*\s+/gm, "• ")
+        .replace(/\n/g, "<br>");
 
-results.innerHTML = escapedAnalysis
-  .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-  .replace(/^\s*\*\s+/gm, "• ")
-  .replace(/\n/g, "<br>");
+    } catch (error) {
+      results.textContent = "Analysis error: " + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+});
 
