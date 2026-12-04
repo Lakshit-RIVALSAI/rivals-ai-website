@@ -151,10 +151,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
     
+
 const safeAnalysis = data.analysis
-  .replace(/\\\r?\n/g, "\n")
-  .replace(/\\\*/g, "*")
-  .replace(/\\{2,}/g, "\\");
+  .replace(/\\+\s*\r?\n/g, "\n")
+  .replace(/\\+\*/g, "*")
+  .replace(/\\+$/gm, "");
 
 const escapedAnalysis = safeAnalysis
   .replace(/&/g, "&amp;")
@@ -165,9 +166,4 @@ results.innerHTML = escapedAnalysis
   .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
   .replace(/^\s*\*\s+/gm, "• ")
   .replace(/\n/g, "<br>");
-    } catch (error) {
-      results.textContent = "Analysis error: " + error.message;
-    }
-  };
-});
 
